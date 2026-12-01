@@ -10,8 +10,6 @@ use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Reports\Report;
-use SilverStripe\ORM\DB;
-use SilverStripe\Versioned\Versioned;
 
 class ReportsPagesWithVideosBaseClass extends Report
 {
@@ -67,22 +65,16 @@ class ReportsPagesWithVideosBaseClass extends Report
 
     public function columns()
     {
-        return array(
-            "Title" => array(
+        return [
+            "Title" => [
                 "title" => "Title",
                 "link" => true,
-            ),
-        );
+            ],
+        ];
     }
 
     public function parameterFields()
     {
-        return new FieldList(
-            new DropdownField(
-                'VideoType',
-                'Source',
-                $this->types
-            )
-        );
+        return FieldList::create(DropdownField::create('VideoType', 'Source', $this->types));
     }
 }
