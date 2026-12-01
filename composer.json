@@ -21,10 +21,10 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^4.0 || ^5.0",
-    "silverstripe/reports": "*"
+    "silverstripe/framework": "^6.0",
+    "silverstripe/reports": "^6.0"
   },
-  "extra": [],
+  "extra": {},
   "autoload": {
     "psr-4": {
       "Sunnysideup\\ReportsPagesWithVideos\\": "src/"
